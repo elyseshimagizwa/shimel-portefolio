@@ -2,187 +2,395 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>elyse shimagizwa , createur digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elysé Shimagizwa, développeur web et créateur de solutions numériques. Développement d'applications, création de sites web et assistance informatique.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Elysé Shimagizwa | Développeur web & Shimel DEV Tech</title>
 
   <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1120;
+      --surface: #111b2e;
+      --surface-raised: #15223a;
+      --text: #e6edf7;
+      --muted: #9aa9bd;
+      --accent: #55d6c2;
+      --line: rgba(154, 169, 189, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: black;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
     }
 
-    /* MENU */
-    nav {
-      position: fixed;
+    a {
+      color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1050px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
       top: 0;
-      width: 100%;
-      background: black;
-      padding: 15px;
-      text-align: center;
-      z-index: 1000;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
     }
 
-    nav a {
-      color: white;
-      margin: 10px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: #00bcd4;
-    }
-
-    /* ACCUEIL */
-    #home {
-      height: 100vh;
-      background: linear-gradient(to right, #000000, #1a1a1a);
-      color: white;
+    .navigation {
+      min-height: 72px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      padding-top: 200px;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
 
-    .home-content {
-      animation: fadeIn 2s ease-in;
+    .brand {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    /* IMAGE */
-    .profile-img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      margin-bottom: 20px;
-      border: 3px solid #00bcd4;
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      align-content: center;
+      padding-block: 6rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     h1 {
-      font-size: 40px;
-      margin-bottom: 10px;
+      max-width: 800px;
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
     }
 
-    .slogan {
-      font-size: 18px;
-      margin-bottom: 20px;
-      color: #ccc;
+    h1 span {
+      color: var(--accent);
     }
 
-    /* BOUTON */
-    .btn {
-      background: #00bcd4;
-      color: white;
-      padding: 12px 25px;
+    .hero-copy {
+      max-width: 660px;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.15rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #07131d;
+      font-weight: 700;
       text-decoration: none;
-      border-radius: 5px;
-      transition: 0.3s;
-      display: inline-block;
-      margin-top: 10px;
+      transition: transform 160ms ease, background 160ms ease;
     }
 
-    .btn:hover {
-      background: #0097a7;
+    .button:hover {
+      transform: translateY(-2px);
+      background: #79e4d3;
     }
 
-    /* ICONES */
-    .socials {
-      margin-top: 20px;
+    .button-secondary {
+      background: transparent;
+      color: var(--accent);
     }
 
-    .socials a {
-      margin: 10px;
-      color: white;
-      font-size: 20px;
-      text-decoration: none;
-      transition: 0.3s;
+    .button-secondary:hover {
+      background: rgba(85, 214, 194, 0.1);
     }
 
-    .socials a:hover {
-      color: #00bcd4;
+    .section {
+      padding-block: 5rem;
+      border-top: 1px solid var(--line);
     }
 
-    /* ANIMATION */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      min-height: 175px;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .service-card h3 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .service-card p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+    }
+
+    .about-copy {
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .about-copy strong {
+      color: var(--text);
+    }
+
+    .contact-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 2rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .contact-panel h2 {
+      margin: 0;
+    }
+
+    .contact-panel p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .navigation {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-block: 1rem;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 0.75rem 1rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-block: 5rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding-block: 3.5rem;
       }
     }
-    ol{
-      background: #280202;
-  padding: 80px 20px;
-  text-align: center;
-  animation: fadeIn 2s ease-in;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 500px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: 0.3s;
-  text-align: left;
-    }
 
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
-
-  <!-- Icônes (Font Awesome) -->
-  <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
-
 </head>
 
 <body>
-
-  <!-- MENU -->
-  <nav>
-    <a href="index.html">Accueil</a>
-    <a href="about.html">À propos</a>
-    <a href="formation.html">formations</a>
-  <a href="project.html">projects</a>
-    <a href="contact.html">Contact</a>
-      <a href="login.html">login</a>
-
-  </nav>
-
-  <!-- ACCUEIL -->
-  <section id="home">
-    <div class="home-content">
-
-      <!-- IMAGE -->
-      <img src="Screenshot_20250627-084833.jpg" alt="photo" class="profile-img">
-
-      <h1>Elysé shimahizwa</h1>
-      <p class="slogan"><strong>Créer. Apprendre. Comprendre. Évoluer.</strong></p>
-
-      <h4>Développeur Web & Créateur Digital</h4>
-      <h6 style="height: 20px; ">Je conçois des applications et sites modernes pour transformer des idées en solutions concrètes pour les entreprises et les particuliers.
-
-</h6>
-
-      <a href="formation.html" class="btn">Voir mes formations</a>
-     <a href="#formations" class="btn">Voir mes projects</a>
-
-     <h1>nos services</h1>
-     <ol>
-      <li><strong>🌐 Création de sites web: </strong>Création de sites modernes, rapides et adaptés à vos besoins professionnels.</li>
-      <li><strong>🌍 Installation réseaux:</strong>Configuration de réseaux LAN, WiFi, routeurs et dépannage réseau.</li>
-      <li><strong>💻 Installation systèmes:</strong>Installation de Windows, Linux et configuration complète des ordinateurs.</li>
-      <li><strong>🛠️ Réparation informatique:</strong>Maintenance, dépannage et optimisation des ordinateurs.</li>
-     </ol>
-
-
-      <!-- RESEAUX SOCIAUX -->
-      <div class="socials">
-        <a href="#"><i class="fab fa-facebook">facebool</i></a>
-        <a href="#"><i class="fab fa-whatsapp">whatsap</i></a>
-        <a href="#"><i class="fab fa-github">github</i></a>
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Navigation principale">
+      <a class="brand" href="index.html">Shimel <span>DEV Tech</span></a>
+      <div class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="project.html">Projets</a>
+        <a href="about.html">À propos</a>
+        <a href="formation.html">Formations</a>
+        <a href="contact.html">Contact</a>
       </div>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero container" id="accueil">
+      <p class="eyebrow">Développeur web · Shimel DEV Tech</p>
+      <h1>Bonjour, je suis Elysé.<br><span>Je développe des solutions numériques utiles.</span></h1>
+      <p class="hero-copy">
+        Développeur et créateur digital, j’accompagne les particuliers et les entreprises
+        dans leur présence en ligne, leurs projets logiciels et leurs besoins informatiques.
+      </p>
+      <div class="actions">
+        <a class="button" href="project.html">Découvrir mes projets</a>
+        <a class="button button-secondary" href="contact.html">Parlons de votre projet</a>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Ce que je propose</p>
+          <h2>Des services informatiques adaptés à vos besoins</h2>
+          <p>De la conception à l’accompagnement, je vous aide à concrétiser vos idées et à faire évoluer vos outils numériques.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Développement d’applications web et mobiles</h3>
+            <p>Conception et réalisation d’applications adaptées à vos objectifs et à vos utilisateurs.</p>
+          </article>
+          <article class="service-card">
+            <h3>Création de sites web d’entreprise</h3>
+            <p>Sites modernes et adaptés aux mobiles pour présenter votre activité et renforcer votre présence en ligne.</p>
+          </article>
+          <article class="service-card">
+            <h3>Maintenance de logiciels</h3>
+            <p>Maintenance, mises à jour et amélioration des logiciels et outils numériques.</p>
+          </article>
+          <article class="service-card">
+            <h3>Assistance technique</h3>
+            <p>Diagnostic et aide pour résoudre vos problèmes informatiques et retrouver un environnement de travail opérationnel.</p>
+          </article>
+          <article class="service-card">
+            <h3>Formation informatique</h3>
+            <p>Formations en bureautique et en développement pour renforcer vos compétences numériques.</p>
+            <a href="formation.html">Voir les formations</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apropos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">À propos</p>
+          <h2>Développeur, créateur et partenaire de vos projets</h2>
+        </div>
+        <p class="about-copy">
+          Je suis <strong>Elysé Shimagizwa</strong>, développeur web et créateur digital.
+          J’aime transformer des idées en expériences numériques concrètes, en accordant
+          de l’importance à la clarté, à l’utilité et à la qualité du travail.
+        </p>
+        <a class="button button-secondary" href="about.html">En savoir plus sur mon parcours</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-panel">
+        <div>
+          <h2>Vous avez un projet en tête ?</h2>
+          <p>Contactez-moi pour discuter de vos besoins et des prochaines étapes.</p>
+        </div>
+        <a class="button" href="contact.html">Me contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Elysé Shimagizwa · Shimel DEV Tech</span>
+      <a href="tel:+25768961380">Téléphone : +257 68 961 380</a>
     </div>
-  </section>
-
+  </footer>
 </body>
 </html>
