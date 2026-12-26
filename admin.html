@@ -1,345 +1,209 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Admin Dashboard</title>
-
-<style>
-body {
-  margin: 0;
-  font-family: "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
-  color: white;
-}
-
-/* LOADER */
-#loader {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background: black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-}
-
-.spinner {
-  border: 5px solid #333;
-  border-top: 5px solid #00bcd4;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  animation: spin 1s linear infinite;
-}
-@keyframes spin { 100% { transform: rotate(360deg);} }
-
-/* HEADER */
-header {
-  text-align: center;
-  padding: 20px;
-}
-
-/* MENU */
-.menu {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 20px;
-}
-
-button {
-  background: linear-gradient(45deg, #00bcd4, #0097a7);
-  border: none;
-  padding: 10px 15px;
-  border-radius: 20px;
-  color: white;
-  cursor: pointer;
-}
-
-/* SECTIONS */
-.section { display: none; padding: 20px; }
-
-.card {
-  background: rgba(255,255,255,0.05);
-  padding: 15px;
-  margin: 10px;
-  border-radius: 12px;
-}
-
-/* INPUTS */
-input, textarea {
-  width: 300px;
-  padding: 10px;
-  margin: 5px;
-  border-radius: 10px;
-  border: none;
-}
-
-/* STATS */
-.stats {
-  text-align:center;
-  margin:20px;
-  font-size:18px;
-}
-
-/* IMAGE PREVIEW */
-#preview {
-  width: 200px;
-  margin-top: 10px;
-  border-radius: 10px;
-  display: none;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration | Shimel DEV Tech</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1120;--surface:#111b2e;--text:#e6edf7;--muted:#9aa9bd;--accent:#55d6c2;--line:rgba(154,169,189,.18)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}
+    .container{width:min(1100px,calc(100% - 2rem));margin:auto}header{background:var(--surface);border-bottom:1px solid var(--line)}
+    .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
+    h1{font-size:1.45rem;margin:0}button,.button{min-height:42px;padding:.55rem .85rem;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#07131d;font:inherit;font-weight:bold;cursor:pointer}
+    .secondary{background:transparent!important;color:var(--text)!important;border-color:var(--line)!important}.danger{background:transparent;color:#ff9b9b;border-color:#ff9b9b}
+    button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.5rem 0}.stat,.panel,.item{padding:1rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+    .stat{color:var(--muted)}.stat strong{display:block;color:var(--accent);font-size:1.5rem}.menu,.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+    .menu button[aria-pressed=true]{background:var(--accent);color:#07131d}.panel[hidden]{display:none}.grid{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);gap:1rem}
+    form{display:grid;gap:.7rem}label{display:grid;gap:.25rem;font-weight:bold}input,textarea{width:100%;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+    textarea{min-height:100px;resize:vertical}.check{display:flex;align-items:center;gap:.5rem}.check input{width:auto}.items{display:grid;gap:.7rem}
+    .item h3{margin:0}.item p{color:var(--muted);white-space:pre-wrap}.status{min-height:1.5rem;color:var(--muted)}.status[data-state=error]{color:#ff9b9b}.status[data-state=success]{color:var(--accent)}
+    @media(max-width:740px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
 </head>
-
 <body>
-
-<div id="loader"><div class="spinner"></div></div>
-
-<header>
-<h1>👨‍💻 Admin Dashboard</h1>
-<button onclick="logout()">🚪 Logout</button>
-</header>
-
-<div class="stats">
-📊 Messages: <span id="msgCount">0</span> |
-🎓 Inscriptions: <span id="inscCount">0</span> |
-💼 Projets: <span id="projCount">0</span>
-</div>
-
-<div class="menu">
-<button onclick="show('messages')">📩 Messages</button>
-<button onclick="show('inscriptions')">🎓 Inscriptions</button>
-<button onclick="show('projects')">💼 Projets</button>
-</div>
-
-<!-- SEARCH -->
-<div style="text-align:center;">
-<input id="search" placeholder="🔍 Rechercher..." onkeyup="searchData()">
-</div>
-
-<div id="messages" class="section"></div>
-<div id="inscriptions" class="section"></div>
-
-<div id="projects" class="section">
-<h2>➕ Ajouter Projet</h2>
-
-<input id="titre" placeholder="Titre">
-<input type="file" id="imageFile">
-<img id="preview">
-<input id="lien" placeholder="Lien projet">
-<textarea id="description" placeholder="Description"></textarea>
-
-<button onclick="ajouterProjet()">Ajouter</button>
-<button onclick="modifierProjet()">Modifier</button>
-
-<div id="projectList"></div>
-</div>
-
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-import {
-  getFirestore, collection, getDocs, addDoc,
-  deleteDoc, doc, updateDoc
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-
-import {
-  getAuth, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-
-import {
-  getStorage, ref, uploadBytes, getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-storage.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDld_cVbQzQHjDdxHHkU9SjkvHSK8aEz_g",
-  authDomain: "portefolioshimel.firebaseapp.com",
-  projectId: "portefolioshimel",
-  storageBucket: "portefolioshimel.appspot.com"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const storage = getStorage(app);
-
-/* AUTH */
-onAuthStateChanged(auth, (user) => {
-  if (!user) window.location.href = "login.html";
-  else {
-    document.getElementById("loader").style.display = "none";
-    loadStats();
-  }
-});
-
-/* LOGOUT */
-window.logout = async function() {
-  await signOut(auth);
-  window.location.href = "index.html";
-};
-
-/* SHOW */
-window.show = function(id) {
-  document.querySelectorAll(".section").forEach(s => s.style.display = "none");
-  document.getElementById(id).style.display = "block";
-
-  if (id === "messages") loadMessages();
-  if (id === "inscriptions") loadInscriptions();
-  if (id === "projects") loadProjects();
-};
-
-/* STATS */
-async function loadStats() {
-  document.getElementById("msgCount").innerText =
-    (await getDocs(collection(db,"messages"))).size;
-
-  document.getElementById("inscCount").innerText =
-    (await getDocs(collection(db,"inscriptions"))).size;
-
-  document.getElementById("projCount").innerText =
-    (await getDocs(collection(db,"project"))).size;
-}
-
-/* SEARCH */
-window.searchData = function() {
-  let input = document.getElementById("search").value.toLowerCase();
-  document.querySelectorAll(".card").forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(input)
-      ? "block" : "none";
-  });
-};
-
-/* PREVIEW IMAGE */
-document.getElementById("imageFile").addEventListener("change", e => {
-  const file = e.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = document.getElementById("preview");
-    img.src = reader.result;
-    img.style.display = "block";
-  };
-  reader.readAsDataURL(file);
-});
-
-/* MESSAGES */
-async function loadMessages() {
-  const div = document.getElementById("messages");
-  div.innerHTML = "<h2>📩 Messages</h2>";
-
-  const snap = await getDocs(collection(db,"messages"));
-  snap.forEach(d => {
-    const data = d.data();
-    div.innerHTML += `
-    <div class="card">
-      <p><b>${data.nom}</b>: ${data.message}</p>
-      <button onclick="deleteMessage('${d.id}')">🗑️</button>
-    </div>`;
-  });
-}
-
-window.deleteMessage = async id => {
-  await deleteDoc(doc(db,"messages",id));
-  loadMessages();
-  loadStats();
-};
-
-/* INSCRIPTIONS */
-async function loadInscriptions() {
-  const div = document.getElementById("inscriptions");
-  div.innerHTML = "<h2>🎓 Inscriptions</h2>";
-
-  const snap = await getDocs(collection(db,"inscriptions"));
-  snap.forEach(d => {
-    const data = d.data();
-    div.innerHTML += `
-    <div class="card">
-      <p>${data.nom} - ${data.email}</p>
-      <button onclick="deleteInscription('${d.id}')">🗑️</button>
-    </div>`;
-  });
-}
-
-window.deleteInscription = async id => {
-  await deleteDoc(doc(db,"inscriptions",id));
-  loadInscriptions();
-  loadStats();
-};
-
-/* PROJECTS */
-let currentId = null;
-
-async function loadProjects() {
-  const div = document.getElementById("projectList");
-  div.innerHTML = "";
-
-  const snap = await getDocs(collection(db,"project"));
-  snap.forEach(d => {
-    const data = d.data();
-    div.innerHTML += `
-    <div class="card">
-      <h3>${data.titre}</h3>
-      <p>${data.description}</p>
-      <button onclick="fill('${d.id}','${data.titre}','${data.liens}',\`${data.description}\`)">✏️</button>
-      <button onclick="deleteProject('${d.id}')">🗑️</button>
-    </div>`;
-  });
-}
-
-/* UPLOAD */
-async function uploadImage(file) {
-  if (!file) return "";
-  const refStorage = ref(storage,"projects/"+Date.now()+file.name);
-  await uploadBytes(refStorage,file);
-  return await getDownloadURL(refStorage);
-}
-
-/* ADD */
-window.ajouterProjet = async function() {
-  const file = imageFile.files[0];
-  const url = await uploadImage(file);
-
-  await addDoc(collection(db,"project"),{
-    titre:titre.value,
-    image:url,
-    liens:lien.value,
-    description:description.value
-  });
-
-  loadProjects();
-  loadStats();
-};
-
-/* DELETE */
-window.deleteProject = async id => {
-  await deleteDoc(doc(db,"project",id));
-  loadProjects();
-  loadStats();
-};
-
-/* FILL */
-window.fill = function(id,t,l,d) {
-  currentId = id;
-  titre.value = t;
-  lien.value = l;
-  description.value = d;
-};
-
-/* UPDATE */
-window.modifierProjet = async function() {
-  await updateDoc(doc(db,"project",currentId),{
-    titre:titre.value,
-    liens:lien.value,
-    description:description.value
-  });
-
-  loadProjects();
-};
-
-</script>
-
+  <header><div class="container topbar"><h1>Administration Shimel DEV Tech</h1><div><a class="button secondary" href="index.html">Voir le site</a> <button id="logout" class="secondary" type="button">Déconnexion</button></div></div></header>
+  <main class="container">
+    <div class="stats">
+      <div class="stat">Projets<strong id="project-count">—</strong></div><div class="stat">Formations<strong id="formation-count">—</strong></div>
+      <div class="stat">Messages<strong id="message-count">—</strong></div><div class="stat">Inscriptions<strong id="enrollment-count">—</strong></div>
+    </div>
+    <p id="global-status" class="status" role="status" aria-live="polite"></p>
+    <div class="menu" aria-label="Sections d’administration">
+      <button type="button" data-panel="projects-panel" aria-pressed="true">Projets</button>
+      <button type="button" data-panel="formations-panel" aria-pressed="false">Formations</button>
+      <button type="button" data-panel="messages-panel" aria-pressed="false">Messages</button>
+      <button type="button" data-panel="enrollments-panel" aria-pressed="false">Inscriptions</button>
+    </div>
+    <section class="panel" id="projects-panel"><div class="grid">
+      <div><h2 id="project-heading">Ajouter un projet</h2><form id="project-form">
+        <label>Titre<input id="project-title" maxlength="160" required></label>
+        <label>Description<textarea id="project-description" maxlength="5000" required></textarea></label>
+        <label>Lien<input id="project-url" type="url" placeholder="https://…"></label>
+        <label>Image (JPEG, PNG, WebP ou GIF, max. 5 Mo)<input id="project-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+        <label class="check"><input id="project-published" type="checkbox" checked> Publier ce projet</label>
+        <div><button type="submit">Enregistrer</button> <button id="project-cancel" class="secondary" type="button" hidden>Annuler</button></div>
+      </form><p id="project-status" class="status" role="status" aria-live="polite"></p></div>
+      <div><h2>Projets</h2><div id="project-list" class="items"></div></div>
+    </div></section>
+    <section class="panel" id="formations-panel" hidden><div class="grid">
+      <div><h2 id="formation-heading">Ajouter une formation</h2><form id="formation-form">
+        <label>Titre<input id="formation-title" maxlength="120" required></label>
+        <label>Description<textarea id="formation-description" maxlength="5000" required></textarea></label>
+        <label>Durée<input id="formation-duration" maxlength="100"></label>
+        <label>Tarif<input id="formation-price" maxlength="100"></label>
+        <label>Horaire<input id="formation-schedule" maxlength="160"></label>
+        <label class="check"><input id="formation-active" type="checkbox" checked> Ouverte aux inscriptions</label>
+        <div><button type="submit">Enregistrer</button> <button id="formation-cancel" class="secondary" type="button" hidden>Annuler</button></div>
+      </form><p id="formation-status" class="status" role="status" aria-live="polite"></p></div>
+      <div><h2>Formations</h2><div id="formation-list" class="items"></div></div>
+    </div></section>
+    <section class="panel" id="messages-panel" hidden><h2>Messages reçus</h2><div id="message-list" class="items"></div></section>
+    <section class="panel" id="enrollments-panel" hidden><h2>Demandes d’inscription</h2><div id="enrollment-list" class="items"></div></section>
+  </main>
+  <script type="module">
+    import { requireAdmin, signOutAdmin, supabaseRequest, uploadProjectImage } from "./supabase.js";
+    const $ = (selector) => document.querySelector(selector);
+    let projects = [];
+    let editProject = null;
+    let editFormation = null;
+    const status = (element, text, state = "") => { element.textContent = text; element.dataset.state = state; };
+    const button = (text, handler, danger = false) => {
+      const el = document.createElement("button"); el.type = "button"; el.textContent = text;
+      if (danger) el.className = "danger"; el.addEventListener("click", handler); return el;
+    };
+    function item(titleText, detail, actions = []) {
+      const article = document.createElement("article"); article.className = "item";
+      const title = document.createElement("h3"); title.textContent = titleText; article.append(title);
+      if (detail) { const p = document.createElement("p"); p.textContent = detail; article.append(p); }
+      const row = document.createElement("div"); row.className = "actions";
+      actions.forEach((action) => row.append(button(action.label, action.run, action.danger)));
+      if (actions.length) article.append(row);
+      return article;
+    }
+    async function counts() {
+      const [p,f,m,e] = await Promise.all(["projects","formations","contact_messages","enrollments"].map((table) => supabaseRequest(`${table}?select=id`)));
+      ["project","formation","message","enrollment"].forEach((key,i) => $(`#${key}-count`).textContent = [p,f,m,e][i].length);
+    }
+    function clearProject() {
+      editProject = null; $("#project-form").reset(); $("#project-published").checked = true;
+      $("#project-heading").textContent = "Ajouter un projet"; $("#project-cancel").hidden = true;
+    }
+    function clearFormation() {
+      editFormation = null; $("#formation-form").reset(); $("#formation-active").checked = true;
+      $("#formation-heading").textContent = "Ajouter une formation"; $("#formation-cancel").hidden = true;
+    }
+    async function loadProjects() {
+      projects = await supabaseRequest("projects?select=*&order=created_at.desc");
+      const rows = projects.map((project) => item(`${project.title}${project.published ? "" : " (brouillon)"}`, project.description, [
+        {label:"Modifier",run:() => {
+          editProject = project.id; $("#project-title").value = project.title;
+          $("#project-description").value = project.description; $("#project-url").value = project.project_url || "";
+          $("#project-published").checked = project.published; $("#project-heading").textContent = "Modifier le projet";
+          $("#project-cancel").hidden = false;
+        }},
+        {label:"Supprimer",danger:true,run:async() => {
+          if (!confirm(`Supprimer « ${project.title} » ?`)) return;
+          try { await supabaseRequest(`projects?id=eq.${encodeURIComponent(project.id)}`,{method:"DELETE"}); await loadProjects(); await counts(); }
+          catch(error) { status($("#global-status"),error.message,"error"); }
+        }}
+      ]));
+      if (!rows.length) rows.push(document.createTextNode("Aucun projet."));
+      $("#project-list").replaceChildren(...rows);
+    }
+    async function loadFormations() {
+      const formations = await supabaseRequest("formations?select=*&order=created_at.desc");
+      const rows = formations.map((course) => item(`${course.title}${course.active ? "" : " (fermée)"}`,
+        [course.description,course.duration,course.price,course.schedule].filter(Boolean).join(" · "),[
+          {label:"Modifier",run:() => {
+            editFormation = course.id; $("#formation-title").value = course.title;
+            $("#formation-description").value = course.description; $("#formation-duration").value = course.duration || "";
+            $("#formation-price").value = course.price || ""; $("#formation-schedule").value = course.schedule || "";
+            $("#formation-active").checked = course.active; $("#formation-heading").textContent = "Modifier la formation";
+            $("#formation-cancel").hidden = false;
+          }},
+          {label:"Supprimer",danger:true,run:async() => {
+            if (!confirm(`Supprimer « ${course.title} » ? Une formation déjà référencée par des inscriptions ne peut pas être supprimée.`)) return;
+            try { await supabaseRequest(`formations?id=eq.${encodeURIComponent(course.id)}`,{method:"DELETE"}); await loadFormations(); await counts(); }
+            catch(error) { status($("#global-status"),error.message,"error"); }
+          }}
+        ]));
+      if (!rows.length) rows.push(document.createTextNode("Aucune formation."));
+      $("#formation-list").replaceChildren(...rows);
+    }
+    async function removeRecord(table,id,label,refresh) {
+      if (!confirm(`Supprimer ${label} ?`)) return;
+      await supabaseRequest(`${table}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE"});
+      await refresh(); await counts();
+    }
+    async function loadMessages() {
+      const records = await supabaseRequest("contact_messages?select=*&order=created_at.desc");
+      const rows = records.map((record) => item(record.name,
+        `${record.email} · ${new Date(record.created_at).toLocaleString("fr-FR")} · ${record.message}`,
+        [{label:"Supprimer",danger:true,run:async() => {
+          try { await removeRecord("contact_messages",record.id,`le message de ${record.name}`,loadMessages); }
+          catch(error) { status($("#global-status"),error.message,"error"); }
+        }}]));
+      if (!rows.length) rows.push(document.createTextNode("Aucun message reçu."));
+      $("#message-list").replaceChildren(...rows);
+    }
+    async function loadEnrollments() {
+      const [records,courses] = await Promise.all([supabaseRequest("enrollments?select=*&order=created_at.desc"),supabaseRequest("formations?select=id,title")]);
+      const names = new Map(courses.map((course) => [course.id,course.title]));
+      const rows = records.map((record) => item(record.name,
+        `${names.get(record.formation_id) || "Formation supprimée"} · ${record.email}${record.phone ? ` · ${record.phone}` : ""} · ${new Date(record.created_at).toLocaleString("fr-FR")}`,
+        [{label:"Supprimer",danger:true,run:async() => {
+          try { await removeRecord("enrollments",record.id,`la demande de ${record.name}`,loadEnrollments); }
+          catch(error) { status($("#global-status"),error.message,"error"); }
+        }}]));
+      if (!rows.length) rows.push(document.createTextNode("Aucune inscription."));
+      $("#enrollment-list").replaceChildren(...rows);
+    }
+    $("#project-form").addEventListener("submit",async(event) => {
+      event.preventDefault(); const submit = event.currentTarget.querySelector("[type=submit]");
+      submit.disabled = true; status($("#project-status"),"Enregistrement…");
+      try {
+        const file = $("#project-image").files[0];
+        if (file && (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type) || file.size > 5*1024*1024)) throw new Error("Image invalide : JPEG, PNG, WebP ou GIF, 5 Mo maximum.");
+        const record = {title:$("#project-title").value.trim(),description:$("#project-description").value.trim(),
+          project_url:$("#project-url").value.trim(),published:$("#project-published").checked};
+        if (file) record.image_url = await uploadProjectImage(file);
+        if (editProject) await supabaseRequest(`projects?id=eq.${encodeURIComponent(editProject)}`,{method:"PATCH",body:record,headers:{Prefer:"return=minimal"}});
+        else await supabaseRequest("projects",{method:"POST",body:{...record,image_url:record.image_url || ""},headers:{Prefer:"return=minimal"}});
+        clearProject(); await Promise.all([loadProjects(),counts()]); status($("#project-status"),"Projet enregistré.","success");
+      } catch(error) { status($("#project-status"),`Échec : ${error.message}`,"error"); }
+      finally { submit.disabled = false; }
+    });
+    $("#formation-form").addEventListener("submit",async(event) => {
+      event.preventDefault(); const submit = event.currentTarget.querySelector("[type=submit]");
+      submit.disabled = true; status($("#formation-status"),"Enregistrement…");
+      const record = {title:$("#formation-title").value.trim(),description:$("#formation-description").value.trim(),
+        duration:$("#formation-duration").value.trim(),price:$("#formation-price").value.trim(),
+        schedule:$("#formation-schedule").value.trim(),active:$("#formation-active").checked};
+      try {
+        if (editFormation) await supabaseRequest(`formations?id=eq.${encodeURIComponent(editFormation)}`,{method:"PATCH",body:record,headers:{Prefer:"return=minimal"}});
+        else await supabaseRequest("formations",{method:"POST",body:record,headers:{Prefer:"return=minimal"}});
+        clearFormation(); await Promise.all([loadFormations(),counts()]); status($("#formation-status"),"Formation enregistrée.","success");
+      } catch(error) { status($("#formation-status"),`Échec : ${error.message}`,"error"); }
+      finally { submit.disabled = false; }
+    });
+    $("#project-cancel").addEventListener("click",clearProject);
+    $("#formation-cancel").addEventListener("click",clearFormation);
+    $("#logout").addEventListener("click",() => { signOutAdmin(); location.href="login.html"; });
+    document.querySelectorAll(".menu button").forEach((tab) => tab.addEventListener("click",async() => {
+      document.querySelectorAll(".menu button").forEach((other) => other.setAttribute("aria-pressed","false"));
+      tab.setAttribute("aria-pressed","true");
+      document.querySelectorAll(".panel").forEach((panel) => { panel.hidden = panel.id !== tab.dataset.panel; });
+      try {
+        const loaders = {"projects-panel":loadProjects,"formations-panel":loadFormations,"messages-panel":loadMessages,"enrollments-panel":loadEnrollments};
+        await loaders[tab.dataset.panel](); status($("#global-status"),"");
+      } catch(error) { status($("#global-status"),error.message,"error"); }
+    }));
+    try { await requireAdmin(); await Promise.all([counts(),loadProjects()]); }
+    catch(error) {
+      status($("#global-status"),error.message,"error");
+      if (/connect|session expirée/i.test(error.message)) setTimeout(() => { location.href="login.html"; },1200);
+    }
+  </script>
 </body>
 </html>

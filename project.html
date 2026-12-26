@@ -2,157 +2,138 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>elyse shimagizwa , createur digital</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez les projets numériques réalisés par Elysé Shimagizwa.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Projets | Elysé Shimagizwa</title>
   <style>
-    body {
-      font-family: Arial;
-      background: #111;
-      color: white;
-      text-align: center;
-      margin: 0;
-      padding-top: 80px;
-    }
-
-    h1 {
-      margin-bottom: 30px;
-    }
-
-    /* NAVBAR */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: #000;
-      padding: 15px 0;
-      text-align: center;
-      z-index: 1000;
-    }
-
-    nav a {
-      color: white;
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      color: #00bcd4;
-    }
-
-    /* PROJETS */
-    .projects-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .project-card {
-      background: #1e1e1e;
-      width: 260px;
-      margin: 15px;
-      padding: 15px;
-      border-radius: 12px;
-      transition: 0.3s;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
-    }
-
-    .project-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    .project-card h3 {
-      margin: 10px 0;
-      color: #00bcd4;
-    }
-
-    .project-card p {
-      font-size: 14px;
-      color: #ccc;
-    }
-
-    .project-card a {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 12px;
-      background: #00bcd4;
-      color: black;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px);
-    }
+    :root { color-scheme: dark; --bg:#0b1120; --surface:#111b2e; --text:#e6edf7; --muted:#9aa9bd; --accent:#55d6c2; --line:rgba(154,169,189,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 Arial,Helvetica,sans-serif; }
+    a { color:var(--accent); }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .container { width:min(1050px,calc(100% - 2.5rem)); margin:auto; }
+    header { position:sticky; top:0; z-index:2; border-bottom:1px solid var(--line); background:rgba(11,17,32,.95); }
+    nav { min-height:72px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { color:var(--text); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .brand span { color:var(--accent); }
+    .links { display:flex; flex-wrap:wrap; gap:.75rem 1.15rem; }
+    .links a { color:var(--muted); font-size:.92rem; text-decoration:none; }
+    .links a[aria-current="page"],.links a:hover { color:var(--accent); }
+    main { padding-block:5rem; }
+    .eyebrow { margin:0 0 .75rem; color:var(--accent); font-size:.85rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2rem,6vw,3.5rem); line-height:1.15; }
+    .intro { max-width:650px; margin:.9rem 0 2.5rem; color:var(--muted); }
+    .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1.2rem; }
+    .card { overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--surface); transition:transform 160ms ease,border-color 160ms ease; }
+    .card:hover { transform:translateY(-3px); border-color:rgba(85,214,194,.5); }
+    .card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#15223a; }
+    .card-content { padding:1.25rem; }
+    .card h2 { margin:0; color:var(--accent); font-size:1.2rem; }
+    .card p { margin:.6rem 0 0; color:var(--muted); }
+    .card a { display:inline-block; margin-top:1rem; font-weight:700; }
+    .status { padding:1rem 1.15rem; border:1px solid var(--line); border-radius:8px; color:var(--muted); }
+    footer { padding:1.5rem 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media(max-width:680px) { .container { width:calc(100% - 2rem); } nav { padding-block:.8rem; } main { padding-block:3.5rem; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-<nav>
-  <a href="index.html">Accueil</a>
-  <a href="about.html">À propos</a>
-  <a href="formation.html">Formations</a>
-  <a href="project.html">Projets</a>
-  <a href="contact.html">Contact</a>
-  <a href="login.html">Login</a>
-</nav>
-
-<h1>💼 Mes Projets</h1>
-
-<div class="projects-container" id="projects"></div>
-
-<!-- FIREBASE -->
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-
-// 🔥 CONFIG FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyDld_cVbQzQHjDdxHHkU9SjkvHSK8aEz_g",
-  authDomain: "portefolioshimel.firebaseapp.com",
-  projectId: "portefolioshimel",
-  storageBucket: "portefolioshimel.appspot.com"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const container = document.getElementById("projects");
-
-// 📥 Charger les projets
-async function afficherProjets() {
-  container.innerHTML = "<p>Chargement...</p>";
-
-  const querySnapshot = await getDocs(collection(db, "project"));
-
-  container.innerHTML = "";
-
-  querySnapshot.forEach((doc) => {
-    const data = doc.data();
-
-    container.innerHTML += `
-      <div class="project-card">
-        <img src="${data.image}" alt="image projet">
-        <h3>${data.titre}</h3>
-        <p>${data.description}</p>
-        <a href="${data.liens}" target="_blank">Voir projet</a>
+  <header>
+    <nav class="container" aria-label="Navigation principale">
+      <a class="brand" href="index.html">Shimel <span>DEV Tech</span></a>
+      <div class="links">
+        <a href="index.html">Accueil</a><a href="project.html" aria-current="page">Projets</a>
+        <a href="about.html">À propos</a><a href="formation.html">Formations</a><a href="contact.html">Contact</a>
       </div>
-    `;
-  });
-}
+    </nav>
+  </header>
+  <main class="container">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Mes projets</h1>
+    <p class="intro">Quelques projets numériques conçus pour transformer des besoins concrets en outils simples et utiles.</p>
+    <div id="projects" class="projects" aria-live="polite">
+      <p class="status">Chargement des projets…</p>
+    </div>
+  </main>
+  <footer><div class="container">© 2026 Elysé Shimagizwa · Shimel DEV Tech</div></footer>
+  <script type="module">
+    import { isSupabaseConfigured, supabaseRequest } from "./supabase.js";
 
-// lancer
-afficherProjets();
+    const container = document.getElementById("projects");
 
-</script>
+    function showStatus(message) {
+      const status = document.createElement("p");
+      status.className = "status";
+      status.textContent = message;
+      container.replaceChildren(status);
+    }
 
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    async function loadProjects() {
+      if (!isSupabaseConfigured()) {
+        showStatus("Les projets seront visibles dès que la configuration Supabase sera terminée.");
+        return;
+      }
+
+      try {
+        const projects = await supabaseRequest(
+          "projects?select=id,title,description,image_url,project_url&published=eq.true&order=created_at.desc"
+        );
+        if (!projects.length) {
+          showStatus("Les projets seront bientôt disponibles.");
+          return;
+        }
+
+        const cards = projects.map((project) => {
+          const article = document.createElement("article");
+          article.className = "card";
+
+          const imageUrl = safeHttpUrl(project.image_url);
+          if (imageUrl) {
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.alt = `Illustration du projet ${project.title}`;
+            image.loading = "lazy";
+            article.append(image);
+          }
+
+          const content = document.createElement("div");
+          content.className = "card-content";
+          const title = document.createElement("h2");
+          title.textContent = project.title;
+          const description = document.createElement("p");
+          description.textContent = project.description;
+          content.append(title, description);
+
+          const projectUrl = safeHttpUrl(project.project_url);
+          if (projectUrl) {
+            const link = document.createElement("a");
+            link.href = projectUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Voir le projet ↗";
+            content.append(link);
+          }
+
+          article.append(content);
+          return article;
+        });
+        container.replaceChildren(...cards);
+      } catch (error) {
+        showStatus(`Impossible de charger les projets : ${error.message}`);
+      }
+    }
+
+    loadProjects();
+  </script>
 </body>
 </html>

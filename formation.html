@@ -1,174 +1,121 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Formations - Shimel</title>
-
-<style>
-
-/* RESET */
-body {
-  margin: 0;
-  font-family: Arial;
-  padding-top: 70px;
-  background-color: #000;
-}
-
-/* NAVBAR */
-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: #000;
-  padding: 15px 0;
-  text-align: center;
-  z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-nav a {
-  color: white;
-  margin: 0 15px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-nav a:hover {
-  color: #00bcd4;
-}
-
-nav a.active {
-  color: #00bcd4;
-}
-
-/* SECTION FORMATIONS */
-#formations {
-  background: #3e0b0b;
-  padding: 80px 20px;
-  text-align: center;
-  animation: fadeIn 1.5s ease-in;
-}
-
-#formations h2 {
-  margin-bottom: 40px;
-  color: #300e0e;
-}
-
-/* CARTES */
-.formation-card {
-  background: white;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 500px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  text-align: left;
-  transition: 0.3s;
-}
-
-.formation-card:hover {
-  transform: translateY(-5px);
-}
-
-/* TITRE */
-.formation-card h3 {
-  color: #00bcd4;
-}
-
-/* LISTE */
-.formation-card ul {
-  padding-left: 20px;
-}
-
-/* BOUTON */
-.formation-card a {
-  display: inline-block;
-  margin-top: 10px;
-  color: white;
-  background: #00bcd4;
-  padding: 8px 12px;
-  border-radius: 5px;
-  text-decoration: none;
-}
-
-.formation-card a:hover {
-  background: #0097a7;
-}
-
-/* ANIMATION */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez les formations informatiques proposées par Shimel DEV Tech.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Formations | Shimel DEV Tech</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0b1120; --surface:#111b2e; --text:#e6edf7; --muted:#9aa9bd; --accent:#55d6c2; --line:rgba(154,169,189,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 Arial,Helvetica,sans-serif; }
+    a { color:var(--accent); }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .container { width:min(1050px,calc(100% - 2.5rem)); margin:auto; }
+    header { position:sticky; top:0; z-index:2; border-bottom:1px solid var(--line); background:rgba(11,17,32,.95); }
+    nav { min-height:72px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { color:var(--text); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .brand span { color:var(--accent); }
+    .links { display:flex; flex-wrap:wrap; gap:.75rem 1.15rem; }
+    .links a { color:var(--muted); font-size:.92rem; text-decoration:none; }
+    .links a[aria-current="page"],.links a:hover { color:var(--accent); }
+    main { padding-block:5rem; }
+    .eyebrow { margin:0 0 .75rem; color:var(--accent); font-size:.85rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2rem,6vw,3.5rem); line-height:1.15; }
+    .intro { max-width:650px; margin:.9rem 0 2.5rem; color:var(--muted); }
+    .formations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:1.2rem; }
+    .card { display:flex; flex-direction:column; padding:1.5rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+    .card h2 { margin:0; color:var(--accent); font-size:1.2rem; }
+    .card p { color:var(--muted); }
+    .details { display:grid; gap:.35rem; margin:.2rem 0 1.4rem; color:var(--muted); font-size:.94rem; }
+    .details strong { color:var(--text); }
+    .button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; align-self:flex-start; margin-top:auto; padding:.65rem 1rem; border-radius:6px; background:var(--accent); color:#07131d; font-weight:700; text-decoration:none; }
+    .status { padding:1rem 1.15rem; border:1px solid var(--line); border-radius:8px; color:var(--muted); }
+    footer { padding:1.5rem 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media(max-width:680px) { .container { width:calc(100% - 2rem); } nav { padding-block:.8rem; } main { padding-block:3.5rem; } }
+  </style>
 </head>
-
 <body>
+  <header>
+    <nav class="container" aria-label="Navigation principale">
+      <a class="brand" href="index.html">Shimel <span>DEV Tech</span></a>
+      <div class="links">
+        <a href="index.html">Accueil</a><a href="project.html">Projets</a>
+        <a href="about.html">À propos</a><a href="formation.html" aria-current="page">Formations</a><a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <p class="eyebrow">Apprendre et progresser</p>
+    <h1>Formations informatiques</h1>
+    <p class="intro">Des formations pratiques pour acquérir des compétences numériques utiles. Les informations ci-dessous sont gérées depuis l’administration.</p>
+    <div id="formations" class="formations" aria-live="polite">
+      <p class="status">Chargement des formations…</p>
+    </div>
+  </main>
+  <footer><div class="container">© 2026 Elysé Shimagizwa · Shimel DEV Tech</div></footer>
+  <script type="module">
+    import { isSupabaseConfigured, supabaseRequest } from "./supabase.js";
 
-<!-- NAVIGATION -->
-<nav>
-<a href="index.html">Accueil</a>
-  <a href="about.html">À propos</a>
-  <a href="formation.html" class="active">Formations</a>
-  <a href="project.html">Projets</a>
-  <a href="contact.html">Contact</a>
-</nav>
+    const container = document.getElementById("formations");
 
-<!-- FORMATIONS -->
-<section id="formations">
+    function showStatus(message) {
+      const status = document.createElement("p");
+      status.className = "status";
+      status.textContent = message;
+      container.replaceChildren(status);
+    }
 
-<h2 style="color: white;">🎓 Formations</h2>
+    async function loadFormations() {
+      if (!isSupabaseConfigured()) {
+        showStatus("Les formations seront visibles dès que la configuration Supabase sera terminée.");
+        return;
+      }
 
-<!-- WEB -->
-<div class="formation-card">
-  <h3>💻 Développement Web</h3>
-  <ul>
-    <li>HTML, CSS, JavaScript, PHP</li>
-    <li>Base de données MySQL</li>
-    <li>Période : 3 mois</li>
-    <li>Prix : <strong>300 000 FBu</strong></li>
-    <li>Jours : max 3 jours / semaine</li>
-  </ul>
-  <a href="inscriptions.html">S'inscrire</a>
-</div>
+      try {
+        const formations = await supabaseRequest(
+          "formations?select=id,title,description,duration,price,schedule&active=eq.true&order=created_at"
+        );
+        if (!formations.length) {
+          showStatus("Aucune formation n’est actuellement ouverte aux inscriptions.");
+          return;
+        }
 
-<!-- BUREAUTIQUE -->
-<div class="formation-card">
-  <h3>🖥️ Bureautique</h3>
-  <ul>
-    <li>Word, Excel, PowerPoint, Publisher</li>
-    <li>Photoshop + montage vidéo</li>
-    <li>Période : 3 mois</li>
-    <li>Prix : <strong>250 000 FBu</strong></li>
-    <li>Jours : max 3 jours / semaine</li>
-  </ul>
-  <a href="inscriptions.html">S'inscrire</a>
-</div>
+        const cards = formations.map((formation) => {
+          const article = document.createElement("article");
+          article.className = "card";
+          const title = document.createElement("h2");
+          title.textContent = formation.title;
+          const description = document.createElement("p");
+          description.textContent = formation.description;
+          const details = document.createElement("div");
+          details.className = "details";
+          [
+            ["Durée", formation.duration],
+            ["Tarif", formation.price],
+            ["Horaire", formation.schedule]
+          ].filter(([, value]) => value).forEach(([label, value]) => {
+            const line = document.createElement("div");
+            const strong = document.createElement("strong");
+            strong.textContent = `${label} : `;
+            line.append(strong, document.createTextNode(value));
+            details.append(line);
+          });
+          const link = document.createElement("a");
+          link.className = "button";
+          link.href = `inscriptions.html?formation=${encodeURIComponent(formation.id)}`;
+          link.textContent = "Demander une inscription";
+          article.append(title, description, details, link);
+          return article;
+        });
+        container.replaceChildren(...cards);
+      } catch (error) {
+        showStatus(`Impossible de charger les formations : ${error.message}`);
+      }
+    }
 
-<!-- RESEAUX -->
-<div class="formation-card">
-  <h3>🌐 Réseaux / Systèmes</h3>
-  <ul>
-    <li>Bases réseaux</li>
-    <li>Configuration simple</li>
-    <li>MS-DOS</li>
-    <li>Installation Windows / Linux</li>
-    <li>Période : 3 mois</li>
-    <li>Prix : <strong>300 000 FBu</strong></li>
-    <li>Jours : max 3 jours / semaine</li>
-  </ul>
-  <a href="inscriptions.html">S'inscrire</a>
-</div>
-
-</section>
-
+    loadFormations();
+  </script>
 </body>
 </html>
