@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Elysé Shimagizwa, développeur web et créateur de solutions numériques. Développement d'applications, création de sites web et assistance informatique.">
+  <meta name="description" content="Elysé Shimagizwa, dit Shimel : développeur web et créateur digital au Burundi. Découvrez ses projets, ses services et ses formations informatiques.">
   <meta name="theme-color" content="#0b1120">
-  <title>Elysé Shimagizwa | Développeur web & Shimel DEV Tech</title>
+  <link rel="canonical" href="https://elyseshimagizwa.github.io/shimel.devs.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Elysé Shimagizwa · Shimel">
+  <meta property="og:title" content="Elysé Shimagizwa · Shimel | Développeur web">
+  <meta property="og:description" content="Développeur web et créateur digital au Burundi. Projets, services et formations informatiques par Elysé Shimagizwa.">
+  <meta property="og:url" content="https://elyseshimagizwa.github.io/shimel.devs.github.io/">
+  <meta property="og:image" content="https://elyseshimagizwa.github.io/shimel.devs.github.io/Screenshot_20250627-084833.jpg">
+  <meta property="og:image:alt" content="Portrait d’Elysé Shimagizwa, connu sous le nom de Shimel">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="934">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Elysé Shimagizwa · Shimel | Développeur web</title>
 
   <style>
     :root {
@@ -68,11 +80,22 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       color: var(--text);
       font-size: 1.05rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .brand span {
@@ -300,7 +323,10 @@
 <body>
   <header class="site-header">
     <nav class="navigation container" aria-label="Navigation principale">
-      <a class="brand" href="index.html">Shimel <span>DEV Tech</span></a>
+      <a class="brand" href="index.html" aria-label="Elysé Shimagizwa, Shimel — Accueil">
+        <img src="Screenshot_20250627-084833.jpg" alt="">
+        Elysé Shimagizwa <span>· Shimel</span>
+      </a>
       <div class="nav-links">
         <a href="#accueil">Accueil</a>
         <a href="#services">Services</a>
@@ -392,5 +418,17 @@
       <a href="tel:+25768961380">Téléphone : +257 68 961 380</a>
     </div>
   </footer>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Elysé Shimagizwa",
+      "alternateName": "Shimel",
+      "url": "https://elyseshimagizwa.github.io/shimel.devs.github.io/",
+      "image": "https://elyseshimagizwa.github.io/shimel.devs.github.io/Screenshot_20250627-084833.jpg",
+      "jobTitle": "Développeur web et créateur digital",
+      "description": "Développeur web et créateur digital au Burundi."
+    }
+  </script>
 </body>
 </html>
