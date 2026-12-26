@@ -2,21 +2,18 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Découvrez le parcours, les compétences et les réalisations d'Elysé Shimagizwa, développeur web et créateur digital.">
   <meta name="theme-color" content="#0b1120">
   <title>À propos | Elysé Shimagizwa</title>
-
   <style>
     :root {
       color-scheme: dark;
-      --background: #0b1120;
+      --bg: #0b1120;
       --surface: #111b2e;
-      --surface-raised: #15223a;
       --text: #e6edf7;
       --muted: #9aa9bd;
       --accent: #55d6c2;
-      --accent-soft: rgba(85, 214, 194, 0.1);
       --line: rgba(154, 169, 189, 0.18);
     }
 
@@ -24,25 +21,18 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 6rem;
-    }
-
     body {
       margin: 0;
-      background: var(--background);
+      background: var(--bg);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
+      font: 16px/1.65 Arial, Helvetica, sans-serif;
     }
 
     a {
       color: var(--accent);
     }
 
-    a:focus-visible,
-    button:focus-visible {
+    a:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 4px;
     }
@@ -52,26 +42,26 @@
       margin-inline: auto;
     }
 
-    .site-header {
+    header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 2;
       border-bottom: 1px solid var(--line);
-      background: rgba(11, 17, 32, 0.94);
+      background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(12px);
     }
 
-    .navigation {
+    nav {
       min-height: 72px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1rem;
     }
 
     .brand {
       color: var(--text);
-      font-size: 1.05rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -81,186 +71,126 @@
       color: var(--accent);
     }
 
-    .nav-links {
+    .links {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 1.25rem;
+      gap: 0.75rem 1.15rem;
     }
 
-    .nav-links a {
+    .links a {
       color: var(--muted);
       font-size: 0.92rem;
       text-decoration: none;
     }
 
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
+    .links a[aria-current="page"],
+    .links a:hover {
       color: var(--accent);
     }
 
-    .hero {
-      min-height: 560px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
-      align-items: center;
-      gap: 4rem;
-      padding-block: 5.5rem;
+    main {
+      padding-block: 5rem;
     }
 
     .eyebrow {
-      margin: 0 0 1rem;
+      margin: 0 0 0.75rem;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      overflow-wrap: break-word;
-    }
-
     h1 {
-      max-width: 760px;
       margin: 0;
-      font-size: clamp(2.5rem, 7vw, 4.8rem);
-      line-height: 1.08;
-      letter-spacing: -0.045em;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.15;
     }
 
-    h1 span {
-      color: var(--accent);
-    }
-
-    .hero-copy {
-      max-width: 660px;
-      margin: 1.5rem 0 0;
+    .intro {
+      max-width: 700px;
+      margin: 0.9rem 0 2.5rem;
       color: var(--muted);
-      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-top: 2rem;
-    }
-
-    .button {
-      display: inline-flex;
-      min-height: 48px;
+    .profile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
       align-items: center;
-      justify-content: center;
-      padding: 0.7rem 1.15rem;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      background: var(--accent);
-      color: #07131d;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 160ms ease, background 160ms ease;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
     }
 
-    .button:hover {
-      transform: translateY(-2px);
-      background: #79e4d3;
-    }
-
-    .button-secondary {
-      background: transparent;
+    .profile h2 {
+      margin: 0;
       color: var(--accent);
+      font-size: 1.25rem;
     }
 
-    .button-secondary:hover {
-      background: var(--accent-soft);
+    .profile p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
     }
 
     .portrait {
-      width: 280px;
+      display: block;
+      width: 100%;
       aspect-ratio: 1;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 8px;
       object-fit: cover;
-      box-shadow: 18px 18px 0 var(--surface-raised);
     }
 
     .section {
-      padding-block: 5rem;
+      margin-top: 3.5rem;
+      padding-top: 3rem;
       border-top: 1px solid var(--line);
     }
 
     .section-heading {
       max-width: 720px;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .section-heading h2 {
       margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
       line-height: 1.2;
     }
 
     .section-heading p {
-      margin: 0.85rem 0 0;
+      margin: 0.75rem 0 0;
       color: var(--muted);
     }
 
-    .story {
+    .story,
+    .skills,
+    .realizations {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .story-card {
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-
-    .story-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .story-card strong {
-      color: var(--text);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
 
-    .skill-card {
-      min-height: 150px;
+    .card {
       padding: 1.35rem;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--surface);
-      transition: border-color 160ms ease, transform 160ms ease;
     }
 
-    .skill-card:hover {
-      border-color: rgba(85, 214, 194, 0.55);
-      transform: translateY(-3px);
-    }
-
-    .skill-card h3 {
+    .card h3 {
       margin: 0;
       color: var(--accent);
       font-size: 1.08rem;
     }
 
-    .skill-card p {
-      margin: 0.65rem 0 0;
+    .card p {
+      margin: 0.6rem 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
     }
 
     .timeline {
@@ -272,18 +202,18 @@
     }
 
     .timeline::before {
-      content: "";
       position: absolute;
       top: 0.5rem;
       bottom: 0.5rem;
       left: 8px;
       width: 1px;
       background: var(--line);
+      content: "";
     }
 
     .timeline-item {
       position: relative;
-      padding: 0 0 1.75rem 2.25rem;
+      padding: 0 0 1.6rem 2.25rem;
     }
 
     .timeline-item:last-child {
@@ -291,16 +221,16 @@
     }
 
     .timeline-item::before {
-      content: "";
       position: absolute;
       top: 0.45rem;
       left: 3px;
       width: 11px;
       height: 11px;
-      border: 2px solid var(--background);
+      border: 2px solid var(--bg);
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 1px var(--accent);
+      content: "";
     }
 
     .timeline-period {
@@ -313,35 +243,11 @@
 
     .timeline-item h3 {
       margin: 0.25rem 0 0.35rem;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
     }
 
     .timeline-item p {
       margin: 0;
-      color: var(--muted);
-    }
-
-    .realizations {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .realization {
-      min-height: 150px;
-      padding: 1.35rem;
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      background: var(--surface);
-    }
-
-    .realization h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .realization p {
-      margin: 0.55rem 0 0;
       color: var(--muted);
     }
 
@@ -369,14 +275,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-      padding: 2rem;
+      margin-top: 3.5rem;
+      padding: 1.5rem;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--surface);
     }
 
     .contact-panel h2 {
       margin: 0;
+      font-size: 1.35rem;
     }
 
     .contact-panel p {
@@ -384,80 +292,91 @@
       color: var(--muted);
     }
 
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #07131d;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #79e4d3;
+    }
+
     footer {
-      padding-block: 1.5rem;
+      padding: 1.5rem 0;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    footer .container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
     @media (max-width: 680px) {
       .container {
-        width: min(100% - 2rem, 1050px);
+        width: calc(100% - 2rem);
       }
 
-      .navigation {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.35rem;
-        padding-block: 1rem;
+      nav {
+        padding-block: 0.8rem;
       }
 
-      .nav-links {
-        justify-content: flex-start;
-        gap: 0.65rem 0.9rem;
+      main {
+        padding-block: 3.5rem;
       }
 
-      .hero {
+      .profile {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
-        min-height: auto;
-        padding-block: 4rem;
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+        padding: 1rem;
       }
 
       .portrait {
-        width: min(240px, 82%);
+        width: min(220px, 100%);
         grid-row: 1;
         justify-self: center;
       }
 
+      .section {
+        margin-top: 2.75rem;
+        padding-top: 2.5rem;
+      }
+
       .story,
-      .skills-grid,
+      .skills,
       .realizations {
         grid-template-columns: 1fr;
       }
 
-      .section {
-        padding-block: 3.5rem;
+      .contact-panel {
+        margin-top: 2.75rem;
+        padding: 1.25rem;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
       *,
       *::before,
       *::after {
+        scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
-
 <body>
-  <header class="site-header">
-    <nav class="navigation container" aria-label="Navigation principale">
+  <header>
+    <nav class="container" aria-label="Navigation principale">
       <a class="brand" href="index.html">Shimel <span>DEV Tech</span></a>
-      <div class="nav-links">
+      <div class="links">
         <a href="index.html">Accueil</a>
         <a href="project.html">Projets</a>
         <a href="about.html" aria-current="page">À propos</a>
@@ -467,175 +386,163 @@
     </nav>
   </header>
 
-  <main>
-    <section class="hero container" aria-labelledby="page-title">
+  <main class="container">
+    <p class="eyebrow">À propos</p>
+    <h1>Mon parcours et mes compétences</h1>
+    <p class="intro">
+      Développeur web et créateur digital, je transforme des idées en outils numériques utiles,
+      en associant la technologie, la créativité et le souci de l’expérience utilisateur.
+    </p>
+
+    <section class="profile" aria-labelledby="profile-title">
       <div>
-        <p class="eyebrow">Développeur web · Créateur digital</p>
-        <h1 id="page-title">Bonjour, je suis Elysé.<br><span>Je transforme les idées en solutions utiles.</span></h1>
-        <p class="hero-copy">
-          Passionné par le développement web, l’informatique, le design et la création vidéo,
-          j’accorde autant d’importance à la qualité du code qu’à la simplicité de l’expérience.
+        <h2 id="profile-title">Bonjour, je suis Elysé Shimagizwa (Mc SHIMEL).</h2>
+        <p>
+          J’aime concevoir des solutions simples à des besoins réels. Mon travail relie
+          le développement, le design et la création multimédia, avec une volonté constante
+          d’apprendre et de progresser.
         </p>
-        <div class="actions">
-          <a class="button" href="project.html">Découvrir mes projets</a>
-          <a class="button button-secondary" href="contact.html">Me contacter</a>
-        </div>
       </div>
-      <img class="portrait" src="Screenshot_20250627-084833.jpg" alt="Portrait d’Elysé Shimagizwa">
+      <img class="portrait" src="Screenshot_20250627-084833.jpg" alt="Portrait d’Elysé Shimagizwa" loading="lazy">
     </section>
 
     <section class="section" aria-labelledby="story-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Mon histoire</p>
-          <h2 id="story-title">Créer avec clarté, apprendre en continu</h2>
-        </div>
-        <div class="story">
-          <article class="story-card">
-            <p>
-              Je suis <strong>Elysé Shimagizwa</strong>, connu sous le nom de Mc SHIMEL.
-              Je construis des outils numériques qui rendent les idées plus accessibles,
-              les organisations plus efficaces et les expériences plus simples.
-            </p>
-          </article>
-          <article class="story-card">
-            <p>
-              Mon travail relie la logique du développement à la créativité du design.
-              Je suis particulièrement motivé par les projets qui utilisent la technologie
-              pour résoudre des besoins réels et produire un impact concret.
-            </p>
-          </article>
-        </div>
+      <div class="section-heading">
+        <p class="eyebrow">Mon histoire</p>
+        <h2 id="story-title">Créer avec clarté, apprendre en continu</h2>
+      </div>
+      <div class="story">
+        <article class="card">
+          <h3>Une approche concrète</h3>
+          <p>
+            Je construis des outils numériques qui rendent les idées plus accessibles,
+            les organisations plus efficaces et les expériences plus simples.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Technologie et créativité</h3>
+          <p>
+            Je suis particulièrement motivé par les projets qui utilisent la technologie
+            pour résoudre des besoins réels et produire un impact concret.
+          </p>
+        </article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Compétences</p>
-          <h2 id="skills-title">Du besoin au produit numérique</h2>
-          <p>Des compétences complémentaires pour concevoir, développer et rendre visible un projet.</p>
-        </div>
-        <div class="skills-grid">
-          <article class="skill-card">
-            <h3>Développement web</h3>
-            <p>HTML, CSS, JavaScript, PHP, bases de données et intégration de solutions web.</p>
-          </article>
-          <article class="skill-card">
-            <h3>Conception d’interfaces</h3>
-            <p>Interfaces claires, responsives et orientées vers l’usage réel des utilisateurs.</p>
-          </article>
-          <article class="skill-card">
-            <h3>Solutions numériques</h3>
-            <p>Applications de gestion, automatisation, inventaire et outils de suivi.</p>
-          </article>
-          <article class="skill-card">
-            <h3>Design & création</h3>
-            <p>Conceptions graphiques cohérentes pour les contenus numériques et promotionnels.</p>
-          </article>
-          <article class="skill-card">
-            <h3>Vidéo & multimédia</h3>
-            <p>Montage vidéo, préparation de contenus et réalisation de supports visuels.</p>
-          </article>
-          <article class="skill-card">
-            <h3>Apprentissage continu</h3>
-            <p>Intelligence artificielle, nouvelles technologies, entrepreneuriat et UI/UX.</p>
-          </article>
-        </div>
+      <div class="section-heading">
+        <p class="eyebrow">Compétences</p>
+        <h2 id="skills-title">Du besoin au produit numérique</h2>
+        <p>Des compétences complémentaires pour concevoir, développer et rendre visible un projet.</p>
+      </div>
+      <div class="skills">
+        <article class="card">
+          <h3>Développement web</h3>
+          <p>HTML, CSS, JavaScript, PHP, bases de données et intégration de solutions web.</p>
+        </article>
+        <article class="card">
+          <h3>Conception d’interfaces</h3>
+          <p>Interfaces claires, responsives et orientées vers l’usage réel des utilisateurs.</p>
+        </article>
+        <article class="card">
+          <h3>Solutions numériques</h3>
+          <p>Applications de gestion, automatisation, inventaire et outils de suivi.</p>
+        </article>
+        <article class="card">
+          <h3>Design & création</h3>
+          <p>Conceptions graphiques cohérentes pour les contenus numériques et promotionnels.</p>
+        </article>
+        <article class="card">
+          <h3>Vidéo & multimédia</h3>
+          <p>Montage vidéo, préparation de contenus et réalisation de supports visuels.</p>
+        </article>
+        <article class="card">
+          <h3>Apprentissage continu</h3>
+          <p>Intelligence artificielle, nouvelles technologies, entrepreneuriat et UI/UX.</p>
+        </article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="education-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Parcours</p>
-          <h2 id="education-title">Études et expériences</h2>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <span class="timeline-period">2010 — 2016</span>
-            <h3>École primaire Kigarama</h3>
-            <p>Certificat de fin d’études primaires.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-period">2016 — 2019</span>
-            <h3>École secondaire ECOFO Bihemba</h3>
-            <p>Certificat de Tronc Commun.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-period">2019 — 2022</span>
-            <h3>École Technique ETS Kamenge</h3>
-            <p>Obtention du diplôme A2.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-period">Depuis 2023</span>
-            <h3>Université du Burundi</h3>
-            <p>Études en informatique, avec pour objectif une formation d’ingénieur IR.</p>
-          </li>
-        </ol>
+      <div class="section-heading">
+        <p class="eyebrow">Parcours</p>
+        <h2 id="education-title">Études et expériences</h2>
       </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-period">2010 — 2016</span>
+          <h3>École primaire Kigarama</h3>
+          <p>Certificat de fin d’études primaires.</p>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-period">2016 — 2019</span>
+          <h3>École secondaire ECOFO Bihemba</h3>
+          <p>Certificat de Tronc Commun.</p>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-period">2019 — 2022</span>
+          <h3>École Technique ETS Kamenge</h3>
+          <p>Obtention du diplôme A2.</p>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-period">Depuis 2023</span>
+          <h3>Université du Burundi</h3>
+          <p>Études en informatique, avec pour objectif une formation d’ingénieur IR.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="section" aria-labelledby="realizations-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Réalisations</p>
-          <h2 id="realizations-title">Des projets tournés vers l’action</h2>
-        </div>
-        <div class="realizations">
-          <article class="realization">
-            <h3>AutoManager</h3>
-            <p>Application de gestion automobile conçue pour centraliser les informations et faciliter le suivi.</p>
-          </article>
-          <article class="realization">
-            <h3>Portfolio Shimel DEV Tech</h3>
-            <p>Site personnel présentant les services, les formations et les projets numériques.</p>
-          </article>
-          <article class="realization">
-            <h3>BudgetFlow</h3>
-            <p>Application web de gestion des dépenses destinée à améliorer le suivi budgétaire.</p>
-          </article>
-          <article class="realization">
-            <h3>Projets collaboratifs</h3>
-            <p>Participation à des initiatives universitaires de digitalisation et à des solutions d’inventaire.</p>
-          </article>
-        </div>
+      <div class="section-heading">
+        <p class="eyebrow">Réalisations</p>
+        <h2 id="realizations-title">Des projets tournés vers l’action</h2>
+      </div>
+      <div class="realizations">
+        <article class="card">
+          <h3>AutoManager</h3>
+          <p>Application de gestion automobile conçue pour centraliser les informations et faciliter le suivi.</p>
+        </article>
+        <article class="card">
+          <h3>Portfolio Shimel DEV Tech</h3>
+          <p>Site personnel présentant les services, les formations et les projets numériques.</p>
+        </article>
+        <article class="card">
+          <h3>BudgetFlow</h3>
+          <p>Application web de gestion des dépenses destinée à améliorer le suivi budgétaire.</p>
+        </article>
+        <article class="card">
+          <h3>Projets collaboratifs</h3>
+          <p>Participation à des initiatives universitaires de digitalisation et à des solutions d’inventaire.</p>
+        </article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="interests-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">À côté du code</p>
-          <h2 id="interests-title">Ce qui nourrit ma créativité</h2>
-        </div>
-        <ul class="interests" aria-label="Centres d’intérêt">
-          <li>Design</li>
-          <li>Intelligence artificielle</li>
-          <li>UI/UX</li>
-          <li>Entrepreneuriat</li>
-          <li>Montage vidéo</li>
-          <li>Nouvelles technologies</li>
-        </ul>
+      <div class="section-heading">
+        <p class="eyebrow">À côté du code</p>
+        <h2 id="interests-title">Ce qui nourrit ma créativité</h2>
       </div>
+      <ul class="interests" aria-label="Centres d’intérêt">
+        <li>Design</li>
+        <li>Intelligence artificielle</li>
+        <li>UI/UX</li>
+        <li>Entrepreneuriat</li>
+        <li>Montage vidéo</li>
+        <li>Nouvelles technologies</li>
+      </ul>
     </section>
 
-    <section class="section">
-      <div class="container contact-panel">
-        <div>
-          <h2>Vous avez une idée ou un projet ?</h2>
-          <p>Discutons ensemble de la solution la plus adaptée à vos besoins.</p>
-        </div>
-        <a class="button" href="contact.html">Me contacter</a>
+    <section class="contact-panel" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Vous avez une idée ou un projet ?</h2>
+        <p>Discutons de la solution la plus adaptée à vos besoins.</p>
       </div>
+      <a class="button" href="contact.html">Me contacter</a>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <span>© 2026 Elysé Shimagizwa · Shimel DEV Tech</span>
-      <a href="tel:+25768961380">Téléphone : +257 68 961 380</a>
-    </div>
+    <div class="container">© 2026 Elysé Shimagizwa · Shimel DEV Tech</div>
   </footer>
 </body>
 </html>
